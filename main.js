@@ -20,16 +20,17 @@ const searchTransfer = () => {
     }
     const output = document.querySelector("output");
     const button = document.querySelector("button");
-    output.innerText = "検索中";
+    // 「.」を文字として足し続けると更新のたびに読み上げられるため、見た目だけCSSで動かす
+    const dots = document.createElement("span");
+    dots.className = "dots";
+    dots.ariaHidden = "true";
+    dots.textContent = "...";
+    output.replaceChildren("検索中", dots);
     button.disabled = true;
     const necessaryTime = 2000 + Math.random() * 3000;
-    const timerID = setInterval(() => {
-        output.innerText += ".";
-    }, 700);
     setTimeout(() => {
         output.innerText = `${text}\n\n合計金額0円`;
         button.disabled = false;
         button.textContent = "再検索";
-        clearInterval(timerID);
     }, necessaryTime);
 }
