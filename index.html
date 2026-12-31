@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width">
     <title>最安経路検索</title>
     <meta name="description" content="最も遅れ、最も安い">
+    <style>
+        .dots {
+            display: inline-block;
+            animation: dots 2.8s steps(4, jump-none) infinite;
+        }
+
+        @keyframes dots {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dots { animation: none; }
+        }
+    </style>
     <script src="./main.js" defer></script>
 </head>
 <body>
@@ -13,7 +28,11 @@
     </header>
 
     <main>
-        <textarea name="locationData" style="field-sizing: content; min-height: 6em; min-width: 10em; line-height: 1.5em;" placeholder="出発地&#13;(中継地)&#13;(中継地)&#13;目的地"></textarea>
+        <div>
+            <label for="locationData">経路</label>
+        </div>
+        <p id="locationDataHint">出発地、中継地(任意)、目的地を1行に1つずつ入力してください。</p>
+        <textarea id="locationData" name="locationData" aria-describedby="locationDataHint" style="field-sizing: content; min-height: 6em; min-width: 10em; line-height: 1.5em;" placeholder="出発地&#13;(中継地)&#13;(中継地)&#13;目的地"></textarea>
         <div>
             <button type="button" onclick="searchTransfer()">検索</button>
         </div>
